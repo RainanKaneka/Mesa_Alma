@@ -519,13 +519,11 @@
                 const op1 = getSlotValue('op1');
                 const op2 = getSlotValue('op2');
 
-                // Correct logic: (Verde [Frasco] + Branco [Fluido]) x Laranja [Direcao]
-                // OR (Branco [Fluido] + Verde [Frasco]) x Laranja [Direcao] (since + is commutative)
+                // Correct logic: Orbs (Verde, Branco) and Words (Frasco, Fluido) in any order due to commutative property of +
+                const hasVerdeBranco = (orb1 === 'verde' && orb2 === 'branco') || (orb1 === 'branco' && orb2 === 'verde');
+                const hasFrascoFluido = (word1 === 'frasco' && word2 === 'fluido') || (word1 === 'fluido' && word2 === 'frasco');
                 
-                const isCombo1 = orb1 === 'verde' && word1 === 'frasco' && orb2 === 'branco' && word2 === 'fluido';
-                const isCombo2 = orb1 === 'branco' && word1 === 'fluido' && orb2 === 'verde' && word2 === 'frasco';
-                
-                const isFirstPartCorrect = (isCombo1 || isCombo2) && op1 === '+';
+                const isFirstPartCorrect = hasVerdeBranco && hasFrascoFluido && op1 === '+';
                 const isSecondPartCorrect = op2 === 'x' && orb3 === 'laranja' && word3 === 'direcao';
 
                 if (isFirstPartCorrect && isSecondPartCorrect) {
